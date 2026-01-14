@@ -1,0 +1,36 @@
+{% extends "todo/base.html" %}
+
+{% block content %}
+
+<head>
+    <meta http-equiv="refresh" content="15">
+  </head>
+<br>
+    <br>
+    <br>
+    <br>
+<div class="row justify-content-center mt-12">
+        <div class="col-md-12 text-center">
+
+                 <h1>WELCOME TO THE SYSTEM</h1>
+                 <hr>
+                 <br>
+            <p class="text-justify">
+
+                YOU HAVE LOGGED IN SUCCESSFULLY.
+
+                Consult the Doctor....
+            </p>
+            <br>
+            <form method="POST" action="{% url 'logoutuser' %}">
+              {% csrf_token %}
+              <button type="submit">Log Out</button>
+            </form>
+            <div class="container">
+            
+            </div>
+
+        </div>
+    </div>
+
+{% endblock %}

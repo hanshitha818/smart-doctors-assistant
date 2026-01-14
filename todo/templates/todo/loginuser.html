@@ -1,0 +1,152 @@
+{% extends "todo/base.html" %}
+
+{% block content %}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"  />
+
+{#    <link type="text/css" rel="stylesheet" href="mic.css">#}
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+
+    <style>
+   .form-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+label {
+  margin-right: 10px;
+}
+.input-group {
+  display: flex;
+  width: 100%;
+}
+.input-group-btn {
+  display: flex;
+}
+.btn-default {
+  border-radius: 0;
+}
+    </style>
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-5">
+            <h2>Login</h2>
+        </div>
+    </div>
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-5">
+            {% if error %}
+                <div class="alert alert-danger" role="alert">
+                    {{ error }}
+                </div>
+            {% endif %}
+        <div class="text-center">
+                Start Log In process <button style="height:30px;width:60px" type="button" class="btn btn-primary" id="start-btn">Start</button>
+            </div>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                <label for="username">UserName:</label>
+                <div class="input-group">
+                <input type="text" class="form-control" id="username" name="username" value="{{ text|default:"" }}">
+                    <span class="input-group-btn">
+            <button type="button" class="btn btn-secondary" id="user-btn"><i class="fas fa-microphone"></i> </button>
+                        </span>
+                </div>
+            </div>
+                <div class="form-group">
+                <label for="password1">Password:</label>
+                <div class="input-group">
+                <input type="text" class="form-control" id="password" name="password" value="{{ text|default:"" }}">
+                    <span class="input-group-btn">
+            <button type="button" class="btn btn-secondary" id="password-btn"><i class="fas fa-microphone"></i> </button>
+                    </span>
+                </div>
+            </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            <hr>
+            <div class="text-center">
+                New User? <a href="{% url 'signupuser' %}">Register here</a>
+            </div>
+        </div>
+    </div>
+    <script>
+    $(document).ready(function() {
+            $('#start-btn').click(function() {
+                console.log("hellooo");
+                $.ajax({
+                        type: 'GET',
+                        url: '{% url "text_to_speech" 'please listen the instructions to fill below details  1.speak only after clicking the mic button beside the respective field. 2.Please repeat twice for every field .  please say the username' %}'
+                      });
+            });
+        });
+            $(document).ready(function() {
+            $('#user-btn').click(function() {
+                console.log("hellooo");
+          var recognition = new webkitSpeechRecognition();
+          recognition.continuous = false;
+          recognition.interimResults = false;
+          recognition.lang = 'en-US';
+          recognition.start();
+          console.log("someee");
+          recognition.onresult = function(event) {
+              var text = event.results[0][0].transcript;
+              $.ajax({
+                type: 'GET',
+                url: '{% url "speech_to_text" %}',
+                data: {
+                  'text': text
+                },
+                success: function(data) {
+                  $('#username').val(data.text);
+                  $.ajax({
+                        type: 'GET',
+                        url: '{% url "text_to_speech" 'Please say your password' %}'
+                      });
+                },
+                error: function(data) {
+                  alert('Could not convert speech to text');
+                }
+              });
+          };
+      recognition.onerror = function(event) {
+        alert('Could not recognize speech');
+      };
+            });
+        });
+      $(document).ready(function() {
+            $('#password-btn').click(function() {
+                console.log("hellooo");
+          var recognition = new webkitSpeechRecognition();
+          recognition.continuous = false;
+          recognition.interimResults = false;
+          recognition.lang = 'en-US';
+          recognition.start();
+          console.log("someee");
+          recognition.onresult = function(event) {
+              var text = event.results[0][0].transcript;
+              $.ajax({
+                type: 'GET',
+                url: '{% url "speech_to_text" %}',
+                data: {
+                  'text': text
+                },
+                success: function(data) {
+                  $('#password').val((data.text).trim());
+                  $.ajax({
+                        type: 'GET',
+                        url: '{% url "text_to_speech" 'please click on the Login button' %}'
+                      });
+                },
+                error: function(data) {
+                  alert('Could not convert speech to text');
+                }
+              });
+          };
+      recognition.onerror = function(event) {
+        alert('Could not recognize speech');
+      };
+            });
+        });
+    </script>
+{% endblock %}

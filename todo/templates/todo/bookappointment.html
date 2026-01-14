@@ -1,0 +1,29 @@
+{% extends "todo/base.html" %}
+
+{% block content %}
+{% csrf_token %}
+<head>
+    <meta http-equiv="refresh" content="15">
+  </head>
+<br>
+    <br>
+    <br>
+    <br>
+<div class="row justify-content-center mt-12">
+        <div class="col-md-12 text-center">
+
+                 <h1>You have successfully Booked the Appointment</h1>
+                 <hr>
+                 <br>
+            <p class="text-justify">
+                Mail has sent successfully with Your appointment Details.
+<br>
+
+                    Please Log in at Appointment Time.
+
+            </p>
+            <a role="button" class="btn btn-primary btn-lg" href="{% url 'logoutuser' %}">Log Out</a>
+        </div>
+    </div>
+
+{% endblock %}
